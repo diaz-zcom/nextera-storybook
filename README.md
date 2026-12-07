@@ -64,8 +64,10 @@ This copies the rule files into your project root (it appends to an existing `AG
 Every component is also available as a typed React component (React 18 or 19), documented in Storybook.
 
 ```bash
-npm install git+ssh://git@github.com/diaz-zcom/nextera-design-system.git
+npm install git+ssh://git@github.com/diaz-zcom/nextera-storybook.git
 ```
+
+The package keeps the name `nextera-design-system`, so imports use that name:
 
 ```tsx
 import "nextera-design-system/styles.css"; // once, at your app root
