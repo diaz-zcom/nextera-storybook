@@ -1,18 +1,60 @@
 {
   "name": "nextera-design-system",
   "version": "1.0.0",
-  "description": "NextEra Design System: tokens, CSS components, icons and AI editor rules generated from the NextEra Figma file.",
+  "description": "NextEra Design System: tokens, CSS components, icons, React components and Storybook, generated from the NextEra Figma file.",
+  "type": "module",
   "style": "dist/nextera.css",
   "main": "dist/nextera.css",
   "exports": {
     ".": "./dist/nextera.css",
+    "./styles.css": "./dist/nextera.css",
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
     "./css/*": "./css/*",
     "./tokens/*": "./tokens/*",
     "./tailwind/*": "./tailwind/*",
     "./icons/*": "./icons/*"
   },
-  "files": ["css", "dist", "tokens", "tailwind", "icons", "AGENTS.md", "docs"],
-  "scripts": { "build": "python3 scripts/build.py" },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "css",
+    "dist",
+    "tokens",
+    "tailwind",
+    "icons",
+    "AGENTS.md",
+    "docs"
+  ],
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "build:react": "node scripts/build-react-icons.mjs && rm -rf dist/react && tsc -p tsconfig.build.json",
+    "icons": "node scripts/build-react-icons.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "prepare": "npm run build:react"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@joshwooding/vite-plugin-react-docgen-typescript": "^0.7.0",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/react-vite": "^11.0.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-docgen-typescript": "^2.4.0",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1"
+  },
   "license": "UNLICENSED",
   "private": true
 }

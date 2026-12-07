@@ -1,0 +1,56 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# NextEra Design System for React
+
+React components for the NextEra design system. Each one is a thin wrapper around the `nx-*` CSS classes, so the look always matches the Figma file and the plain-HTML version.
+
+## Install
+
+Add the repository as a dependency:
+
+```bash
+npm install git+ssh://git@github.com/diaz-zcom/nextera-design-system.git
+```
+
+npm builds the React package on install (the `prepare` script), so there is nothing else to run. React 18 or 19 is required.
+
+## Use
+
+Import the styles once, at the root of your app:
+
+```tsx
+import "nextera-design-system/styles.css";
+```
+
+Then use the components:
+
+```tsx
+import { Button, TextField, Toast } from "nextera-design-system/react";
+
+export function NewPatient() {
+  return (
+    <form>
+      <TextField label="Patient name" placeholder="Full name" />
+      <Button type="submit" icon="save">Save patient</Button>
+    </form>
+  );
+}
+```
+
+## What is here
+
+| Section | Contents |
+|---|---|
+| **Foundations** | Colors (click to copy the token), typography and the icon set |
+| **Components** | Button, Text field, Select, Textarea, Search, Chip, Toast, Tabs, Pagination, Table, Icon |
+
+Each component page has live controls and a props table. Open **Docs** on any component for usage code.
+
+## Rules
+
+- Use one `fill` button per view for the main action.
+- Style with `--nx-*` tokens. Don't hardcode colors, sizes or fonts.
+- Icon-only buttons need an `aria-label`.
+- Text styles come from `<Text variant="…">` or the `.nx-*` typography classes.

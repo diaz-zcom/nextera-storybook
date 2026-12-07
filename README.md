@@ -59,6 +59,41 @@ This copies the rule files into your project root (it appends to an existing `AG
 | Windsurf | `.windsurfrules` |
 | Codex, Zed, Jules, others | `AGENTS.md` |
 
+## React components and Storybook
+
+Every component is also available as a typed React component (React 18 or 19), documented in Storybook.
+
+```bash
+npm install git+ssh://git@github.com/diaz-zcom/nextera-design-system.git
+```
+
+```tsx
+import "nextera-design-system/styles.css"; // once, at your app root
+import { Button, TextField, Toast, Table, Pagination } from "nextera-design-system/react";
+
+<TextField label="Patient name" placeholder="Full name" helperText="As shown on their ID" />
+<Button icon="save">Save patient</Button>
+```
+
+Components: `Button`, `TextField`, `Select`, `Textarea`, `Search` (+ `SearchPanel`, `SearchSection`, `SearchList`, `SearchItem`), `Chip`, `ChipGroup`, `Toast`, `Tabs`, `Pagination`, `Table`, `Icon`, `Text`.
+
+To browse them, with live controls, props tables and copyable code:
+
+```bash
+npm install
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # static site in storybook-static/, deployable anywhere
+```
+
+| Path | Contents |
+|---|---|
+| `src/react/` | Component source (`*.tsx`) and stories (`*.stories.tsx`) |
+| `src/stories/` | Introduction page and Foundations (colors, typography, icons) |
+| `.storybook/` | Storybook config; loads `css/nextera.css` so CSS edits show up live |
+| `dist/react/` | Built package, created by `npm run build:react` (runs automatically on install) |
+
+After adding or changing an SVG in `icons/svg`, run `npm run icons` to update the React `Icon` component.
+
 ## Quick example
 
 ```html

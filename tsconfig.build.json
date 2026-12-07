@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "rootDir": "src/react",
+    "outDir": "dist/react"
+  },
+  "include": ["src/react"],
+  "exclude": ["src/**/*.stories.tsx", "src/**/*.mdx", "src/stories"]
+}
