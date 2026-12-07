@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn } from "storybook/test";
 import { Table, type TableColumn } from "./Table";
 import { Pagination } from "./Pagination";
 import { Button } from "./Button";
@@ -36,7 +37,27 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+/** Body rows only (the header row is excluded). */
+function bodyRows(table: HTMLElement) {
+  return [...table.querySelectorAll("tbody tr")] as HTMLTableRowElement[];
+}
+
+export const Default: Story = {
+  play: async ({ canvas, step }) => {
+    const table = canvas.getByRole("table", { name: "Prescription orders" });
+    await step("Renders a header for every column", async () => {
+      const headers = canvas.getAllByRole("columnheader").map((h) => h.textContent);
+      await expect(headers).toEqual(["#Id", "Date", "Medication", "Dosage"]);
+    });
+    await step("Renders every row, with the key column in bold", async () => {
+      await expect(bodyRows(table)).toHaveLength(orders.length);
+      await expect(canvas.getByRole("cell", { name: "ORD-2025-001" })).toHaveClass("nx-table__key");
+      await expect(canvas.getByRole("cell", { name: "Amoxicillin 500 mg" })).not.toHaveClass("nx-table__key");
+    });
+  },
+};
+
+const onView = fn();
 
 export const CustomCells: Story = {
   args: {
@@ -45,13 +66,18 @@ export const CustomCells: Story = {
       {
         key: "actions",
         header: "",
-        render: () => (
-          <Button variant="ghost" size="sm" icon="view">
+        render: (row) => (
+          <Button variant="ghost" size="sm" icon="view" aria-label={`View ${row.id}`} onClick={() => onView(row.id)}>
             View
           </Button>
         ),
       },
     ],
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getAllByRole("button", { name: /^View / })).toHaveLength(orders.length);
+    await userEvent.click(canvas.getByRole("button", { name: "View ORD-2025-003" }));
+    await expect(onView).toHaveBeenCalledWith("ORD-2025-003");
   },
 };
 
@@ -71,5 +97,17 @@ export const WithPagination: Story = {
         />
       </div>
     );
+  },
+  play: async ({ canvas, userEvent, step }) => {
+    const table = canvas.getByRole("table");
+    const firstIds = () => bodyRows(table).map((r) => r.cells[0].textContent);
+    await step("Page 1 shows the first three orders", async () => {
+      await expect(firstIds()).toEqual(["ORD-2025-001", "ORD-2025-002", "ORD-2025-003"]);
+    });
+    await step("Page 2 shows the next three", async () => {
+      await userEvent.click(canvas.getByRole("button", { name: "Page 2" }));
+      await expect(firstIds()).toEqual(["ORD-2025-004", "ORD-2025-005", "ORD-2025-006"]);
+      await expect(canvas.getByText("6/6 Orders")).toBeInTheDocument();
+    });
   },
 };
